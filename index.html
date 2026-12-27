@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Artkin</title>
+<meta name="description" content="A quiet adventure inside two hundred real paintings. Climb Hokusai&#x27;s wave, swim with Haeckel&#x27;s jellyfish, bring the moon back to The Starry Night. No enemies, no timers, no hurry.">
+<meta name="theme-color" content="#0a100e">
+<link rel="canonical" href="https://ardacengaver8.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Artkin">
+<meta property="og:description" content="A quiet adventure inside two hundred real paintings. Climb Hokusai&#x27;s wave, swim with Haeckel&#x27;s jellyfish, bring the moon back to The Starry Night. No enemies, no timers, no hurry.">
+<meta property="og:url" content="https://ardacengaver8.github.io/">
+<meta property="og:image" content="https://ardacengaver8.github.io/a/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="a/icon_48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="a/icon_180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="cover" id="top">
+	<picture>
+		<source media="(max-aspect-ratio: 4/5)" srcset="a/key_tall.webp">
+		<img class="cover-art" src="a/key.webp" alt="A small painted figure in an orange hood flies out of Hokusai's great wave into Van Gogh's starry night" fetchpriority="high">
+	</picture>
+	<div class="cover-words">
+		<h1><img src="a/name.webp" width="1100" height="214" alt="Artkin"></h1>
+		<p class="tag">A quiet adventure inside two hundred real paintings.</p>
+		<p class="soon">Coming to iPhone, Android and Steam</p>
+	</div>
+	<a id="down" href="#wall"><img src="a/drop.webp" width="96" height="148" alt="Down to the paintings"></a>
+</header>
+
+<main class="wall" id="wall">
+	<canvas id="paint" aria-hidden="true"></canvas>
+	<img id="flyer" src="a/glide.webp" width="520" height="248" alt="" aria-hidden="true">
+
+	<h2 class="lead">Step into the picture.</h2>
+
+	<figure class="piece wide right" data-paint="#23477f #8fb7cf #efe6cf #f4f0e2">
+		<div class="frame"><img class="art" src="a/wave.webp" width="1280" height="720" alt="He stands on the crest of Hokusai's great wave" loading="lazy"></div>
+		<figcaption><p class="do">Climb the wave.</p><p class="plate"><b>Katsushika Hokusai</b> <cite>Under the Wave off Kanagawa</cite></p></figcaption>
+	</figure>
+
+	<figure class="piece square left" data-paint="#5f94ad #c0504e #e0922f #f1ded0">
+		<div class="frame"><img class="art" src="a/jellyfish.webp" width="1000" height="847" alt="He swims among Haeckel's jellyfish, holding on to a small one" loading="lazy"></div>
+		<figcaption><p class="do">Swim with a jellyfish.</p><p class="plate"><b>Ernst Haeckel</b> <cite>Discomedusae</cite></p></figcaption>
+	</figure>
+
+	<figure class="piece wide right" data-paint="#7d8a99 #c9c0a6 #2f6f5a #b06a55">
+		<div class="frame"><img class="art" src="a/umbrella.webp" width="1280" height="720" alt="He rides across a rainy Paris square on top of a stranger's umbrella" loading="lazy"></div>
+		<figcaption><p class="do">Cross Paris on an umbrella.</p><p class="plate"><b>Gustave Caillebotte</b> <cite>Paris Street; Rainy Day</cite></p></figcaption>
+	</figure>
+
+	<figure class="piece tall left" data-paint="#f0c95a #3f63a8 #6c6a73 #e8703a">
+		<div class="frame"><img class="art" src="a/rocket.webp" width="810" height="1000" alt="He draws a golden loop in the night sky over Hiroshige's bridge" loading="lazy"></div>
+		<figcaption><p class="do">Be the firework.</p><p class="plate"><b>Utagawa Hiroshige</b> <cite>Fireworks at Ryōgoku Bridge</cite></p></figcaption>
+	</figure>
+
+	<figure class="piece wide right" data-paint="#e9e6da #5b7a6a #3a3330 #b8542f">
+		<div class="frame"><img class="art" src="a/dog.webp" width="1280" height="720" alt="He runs over the ice in Bruegel's snowy valley with Goya's dog beside him" loading="lazy"></div>
+		<figcaption><p class="do">Take Goya's dog out on Bruegel's ice.</p><p class="plate"><b>Pieter Bruegel the Elder</b> <cite>The Hunters in the Snow</cite></p></figcaption>
+	</figure>
+
+	<figure class="piece wide grand" data-paint="#f2c230 #2f5fb0 #8fc3ea #f7e27a">
+		<div class="frame"><video class="art" src="a/moon.mp4" poster="a/moon.webp" width="1200" height="676" muted loop playsinline preload="none" aria-label="He carries the missing moon up into the Starry Night"></video></div>
+		<figcaption><p class="do">Bring back the moon.</p><p class="plate"><b>Vincent van Gogh</b> <cite>The Starry Night</cite></p></figcaption>
+	</figure>
+
+	<section class="lost" aria-labelledby="lost">
+		<h2 id="lost">Sixty lost things want to go home.</h2>
+		<p>In another painting somebody is waiting for each of them. Bring it, and the picture changes.</p>
+		<div class="shelf">
+			<img src="a/thing_bread.webp" width="240" height="136" alt="A loaf of bread" style="--w: 17%; --d: 0s">
+			<img src="a/thing_key.webp" width="240" height="449" alt="A key" style="--w: 8%; --d: -1.1s">
+			<img src="a/thing_lantern.webp" width="240" height="285" alt="A paper lantern" style="--w: 13%; --d: -2.3s">
+			<img src="a/thing_compass.webp" width="240" height="240" alt="A compass" style="--w: 12%; --d: -.6s">
+			<img src="a/thing_violin.webp" width="240" height="471" alt="A violin" style="--w: 11%; --d: -1.7s">
+			<img src="a/thing_book.webp" width="240" height="292" alt="A book" style="--w: 12%; --d: -2.8s">
+		</div>
+	</section>
+</main>
+
+<section class="all" aria-labelledby="all">
+	<video src="a/wall.mp4" poster="a/wall.webp" width="1560" height="878" muted loop playsinline preload="none" aria-label="The view draws back from one painting to a whole wall of two hundred"></video>
+	<div>
+		<h2 id="all"><span>Two hundred paintings.</span> <span>One wall.</span> <span>Go where you like.</span></h2>
+	</div>
+</section>
+
+<section class="calm">
+	<p>No enemies.</p><p>No timers.</p><p>No hurry.</p>
+</section>
+
+<section class="film" aria-label="Trailer">
+	<div class="piece wide lit still">
+		<div class="frame"><video class="art" id="film" src="a/trailer.mp4" poster="a/poster.webp" width="1280" height="720" playsinline preload="none"></video><button id="play" type="button"><span>Watch the trailer</span></button></div>
+	</div>
+</section>
+
+<section class="bye">
+	<img src="a/stand.webp" width="620" height="497" alt="He waves with both hands" loading="lazy">
+	<h2>See you inside.</h2>
+	<p class="soon">Coming to iPhone, Android and Steam</p>
+</section>
+
+<footer>
+<a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="artists.html">The artists</a>
+</footer>
+<script src="site.js" defer></script>
+</body>
+</html>
