@@ -12,101 +12,166 @@
 <meta property="og:description" content="A quiet adventure inside two hundred real paintings. Climb Hokusai&#x27;s wave, swim with Haeckel&#x27;s jellyfish, bring the moon back to The Starry Night. No enemies, no timers, no hurry.">
 <meta property="og:url" content="https://ardacengaver8.github.io/">
 <meta property="og:image" content="https://ardacengaver8.github.io/a/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small painted figure in an orange hood flies out of Hokusai's great wave into a starry night">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="a/icon_48.png" sizes="48x48">
 <link rel="apple-touch-icon" href="a/icon_180.png">
 <link rel="stylesheet" href="site.css">
+<link rel="preload" as="font" type="font/woff2" href="a/cinzel.woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" media="(max-aspect-ratio: 4/5)" imagesrcset="a/cover_tall_720.avif 720w, a/cover_tall_960.avif 960w, a/cover_tall_1200.avif 1200w" imagesizes="82vw" fetchpriority="high">
 </head>
 <body>
 <header class="cover" id="top">
-	<picture>
-		<source media="(max-aspect-ratio: 4/5)" srcset="a/key_tall.webp">
-		<img class="cover-art" src="a/key.webp" alt="A small painted figure in an orange hood flies out of Hokusai's great wave into Van Gogh's starry night" fetchpriority="high">
-	</picture>
+	<div class="stage">
+		<picture>
+			<source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="a/cover_tall_720.avif 720w, a/cover_tall_960.avif 960w, a/cover_tall_1200.avif 1200w" sizes="82vw">
+			<source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="a/cover_tall.webp">
+			<source type="image/avif" srcset="a/cover_wide_1600.avif 1600w, a/cover_wide_2560.avif 2560w" sizes="100vw">
+			<img class="there" src="a/cover_wide.webp" alt="A small painted figure in an orange hood flies out of Hokusai's great wave, over a gilt frame, into a starry night" fetchpriority="high">
+		</picture>
+		<picture>
+			<source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset="a/hero_tall.avif">
+			<source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="a/hero_tall.webp">
+			<source type="image/avif" srcset="a/hero_wide.avif">
+			<img class="he" src="a/hero_wide.webp" alt="">
+		</picture>
+	</div>
+	<canvas id="alive" aria-hidden="true"></canvas>
 	<div class="cover-words">
-		<h1><img src="a/name.webp" width="1100" height="214" alt="Artkin"></h1>
+		<h1><picture><source type="image/avif" srcset="a/name.avif"><img src="a/name.webp" width="1100" height="214" alt="Artkin"></picture></h1>
 		<p class="tag">A quiet adventure inside two hundred real paintings.</p>
 		<p class="soon">Coming to iPhone, Android and Steam</p>
 	</div>
-	<a id="down" href="#wall"><img src="a/drop.webp" width="96" height="148" alt="Down to the paintings"></a>
+	<a id="down" href="#wall" aria-label="Down to the paintings"><img src="a/drop.webp" width="96" height="148" alt=""></a>
 </header>
 
-<main class="wall" id="wall">
-	<canvas id="paint" aria-hidden="true"></canvas>
-	<img id="flyer" src="a/glide.webp" width="520" height="248" alt="" aria-hidden="true">
+<main id="wall">
+<canvas id="paint" aria-hidden="true"></canvas>
 
-	<h2 class="lead">Step into the picture.</h2>
-
-	<figure class="piece wide right" data-paint="#23477f #8fb7cf #efe6cf #f4f0e2">
-		<div class="frame"><img class="art" src="a/wave.webp" width="1280" height="720" alt="He stands on the crest of Hokusai's great wave" loading="lazy"></div>
-		<figcaption><p class="do">Climb the wave.</p><p class="plate"><b>Katsushika Hokusai</b> <cite>Under the Wave off Kanagawa</cite></p></figcaption>
-	</figure>
-
-	<figure class="piece square left" data-paint="#5f94ad #c0504e #e0922f #f1ded0">
-		<div class="frame"><img class="art" src="a/jellyfish.webp" width="1000" height="847" alt="He swims among Haeckel's jellyfish, holding on to a small one" loading="lazy"></div>
-		<figcaption><p class="do">Swim with a jellyfish.</p><p class="plate"><b>Ernst Haeckel</b> <cite>Discomedusae</cite></p></figcaption>
-	</figure>
-
-	<figure class="piece wide right" data-paint="#7d8a99 #c9c0a6 #2f6f5a #b06a55">
-		<div class="frame"><img class="art" src="a/umbrella.webp" width="1280" height="720" alt="He rides across a rainy Paris square on top of a stranger's umbrella" loading="lazy"></div>
-		<figcaption><p class="do">Cross Paris on an umbrella.</p><p class="plate"><b>Gustave Caillebotte</b> <cite>Paris Street; Rainy Day</cite></p></figcaption>
-	</figure>
-
-	<figure class="piece tall left" data-paint="#f0c95a #3f63a8 #6c6a73 #e8703a">
-		<div class="frame"><img class="art" src="a/rocket.webp" width="810" height="1000" alt="He draws a golden loop in the night sky over Hiroshige's bridge" loading="lazy"></div>
-		<figcaption><p class="do">Be the firework.</p><p class="plate"><b>Utagawa Hiroshige</b> <cite>Fireworks at Ryōgoku Bridge</cite></p></figcaption>
-	</figure>
-
-	<figure class="piece wide right" data-paint="#e9e6da #5b7a6a #3a3330 #b8542f">
-		<div class="frame"><img class="art" src="a/dog.webp" width="1280" height="720" alt="He runs over the ice in Bruegel's snowy valley with Goya's dog beside him" loading="lazy"></div>
-		<figcaption><p class="do">Take Goya's dog out on Bruegel's ice.</p><p class="plate"><b>Pieter Bruegel the Elder</b> <cite>The Hunters in the Snow</cite></p></figcaption>
-	</figure>
-
-	<figure class="piece wide grand" data-paint="#f2c230 #2f5fb0 #8fc3ea #f7e27a">
-		<div class="frame"><video class="art" src="a/moon.mp4" poster="a/moon.webp" width="1200" height="676" muted loop playsinline preload="none" aria-label="He carries the missing moon up into the Starry Night"></video></div>
-		<figcaption><p class="do">Bring back the moon.</p><p class="plate"><b>Vincent van Gogh</b> <cite>The Starry Night</cite></p></figcaption>
-	</figure>
-
-	<section class="lost" aria-labelledby="lost">
-		<h2 id="lost">Sixty lost things want to go home.</h2>
-		<p>In another painting somebody is waiting for each of them. Bring it, and the picture changes.</p>
-		<div class="shelf">
-			<img src="a/thing_bread.webp" width="240" height="136" alt="A loaf of bread" style="--w: 17%; --d: 0s">
-			<img src="a/thing_key.webp" width="240" height="449" alt="A key" style="--w: 8%; --d: -1.1s">
-			<img src="a/thing_lantern.webp" width="240" height="285" alt="A paper lantern" style="--w: 13%; --d: -2.3s">
-			<img src="a/thing_compass.webp" width="240" height="240" alt="A compass" style="--w: 12%; --d: -.6s">
-			<img src="a/thing_violin.webp" width="240" height="471" alt="A violin" style="--w: 11%; --d: -1.7s">
-			<img src="a/thing_book.webp" width="240" height="292" alt="A book" style="--w: 12%; --d: -2.8s">
-		</div>
-	</section>
-</main>
-
-<section class="all" aria-labelledby="all">
-	<video src="a/wall.mp4" poster="a/wall.webp" width="1560" height="878" muted loop playsinline preload="none" aria-label="The view draws back from one painting to a whole wall of two hundred"></video>
-	<div>
-		<h2 id="all"><span>Two hundred paintings.</span> <span>One wall.</span> <span>Go where you like.</span></h2>
+<section class="step" aria-labelledby="step">
+	<div class="pin">
+		<h2 class="lead" id="step">Step into the picture.</h2>
+		<figure class="door">
+			<div class="open">
+				<picture class="art">
+					<source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="a/wave_tall.avif">
+					<source media="(max-aspect-ratio: 1/1)" type="image/webp" srcset="a/wave_tall.webp">
+					<source type="image/avif" srcset="a/wave_wide.avif">
+					<img src="a/wave_wide.webp" width="1280" height="720" alt="He stands on the crest of Hokusai's great wave as it rises over Mount Fuji" loading="lazy">
+				</picture>
+				<video class="art" data-src="a/wave_wide.mp4" data-tall="a/wave_tall.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+			</div>
+			<figcaption><p class="do">Climb the wave.</p><p class="plate"><b>Katsushika Hokusai</b> <cite>Under the Wave off Kanagawa</cite></p></figcaption>
+		</figure>
 	</div>
 </section>
 
-<section class="calm">
-	<p>No enemies.</p><p>No timers.</p><p>No hurry.</p>
+<div class="wall">
+	<figure class="piece jelly" data-paint="#5f94ad #c0504e #e0922f #f1ded0">
+		<div class="frame f-jelly"><div class="hole"><picture class="art"><source type="image/avif" srcset="a/jellyfish.avif"><img src="a/jellyfish.webp" width="640" height="528" alt="He swims among Haeckel's jellyfish, holding on to a small one" loading="lazy"></picture><video class="art" data-src="a/jellyfish.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div><picture class="rim"><source type="image/avif" srcset="a/frame_jelly.avif"><img src="a/frame_jelly.webp" width="760" height="649" alt="" loading="lazy"></picture></div>
+		<figcaption><p class="do">Swim with a jellyfish.</p><p class="plate"><b>Ernst Haeckel</b> <cite>Discomedusae</cite></p></figcaption>
+	</figure>
+
+	<figure class="piece paris" data-paint="#7d8a99 #c9c0a6 #2f6f5a #b06a55">
+		<div class="frame f-paris"><div class="hole"><picture class="art"><source type="image/avif" srcset="a/umbrella.avif"><img src="a/umbrella.webp" width="720" height="480" alt="He hops from umbrella to umbrella over a rainy Paris square" loading="lazy"></picture><video class="art" data-src="a/umbrella.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div><picture class="rim"><source type="image/avif" srcset="a/frame_paris.avif"><img src="a/frame_paris.webp" width="840" height="609" alt="" loading="lazy"></picture></div>
+		<figcaption><p class="do">Cross Paris on umbrellas.</p><p class="plate"><b>Gustave Caillebotte</b> <cite>Paris Street; Rainy Day</cite></p></figcaption>
+	</figure>
+
+	<figure class="piece earth" data-paint="#c9a63c #8d8a6a #3b3a34 #e6dcc0">
+		<div class="frame f-earth"><div class="hole"><picture class="art"><source type="image/avif" srcset="a/earth.avif"><img src="a/earth.webp" width="560" height="560" alt="He walks right round a small Earth on its way about a golden sun, head down below" loading="lazy"></picture><video class="art" data-src="a/earth.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div><picture class="rim"><source type="image/avif" srcset="a/frame_earth.avif"><img src="a/frame_earth.webp" width="660" height="660" alt="" loading="lazy"></picture></div>
+		<figcaption><p class="do">Walk right round the Earth.</p><p class="plate"><b>Andreas Cellarius</b> <cite>Harmonia Macrocosmica</cite></p></figcaption>
+	</figure>
+
+	<figure class="piece tree" data-paint="#f2cf5a #c9973a #7a5a26 #fbeab0">
+		<div class="frame f-tree"><div class="hole"><picture class="art"><source type="image/avif" srcset="a/tree.avif"><img src="a/tree.webp" width="560" height="822" alt="A scroll of Klimt's tree turns to gold under his feet, and then the whole tree" loading="lazy"></picture><video class="art" data-src="a/tree.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div><picture class="rim"><source type="image/avif" srcset="a/frame_tree.avif"><img src="a/frame_tree.webp" width="660" height="902" alt="" loading="lazy"></picture></div>
+		<figcaption><p class="do">Turn a tree to gold.</p><p class="plate"><b>Gustav Klimt</b> <cite>The Tree of Life</cite></p></figcaption>
+	</figure>
+
+	<figure class="piece dog" data-paint="#e9e6da #5b7a6a #3a3330 #b8542f">
+		<div class="frame f-dog"><div class="hole"><picture class="art"><source type="image/avif" srcset="a/dog.avif"><img src="a/dog.webp" width="760" height="506" alt="He runs over the ice in Bruegel's snowy valley with Goya's dog behind him" loading="lazy"></picture><video class="art" data-src="a/dog.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div><picture class="rim"><source type="image/avif" srcset="a/frame_dog.avif"><img src="a/frame_dog.webp" width="840" height="607" alt="" loading="lazy"></picture></div>
+		<figcaption><p class="do">Take Goya's dog out on Bruegel's ice.</p><p class="plate"><b>Pieter Bruegel the Elder</b> <cite>The Hunters in the Snow</cite></p></figcaption>
+	</figure>
+
+	<figure class="piece fire" data-paint="#f0c95a #3f63a8 #6c6a73 #e8703a">
+		<div class="frame f-fire"><div class="hole"><picture class="art"><source type="image/avif" srcset="a/rocket.avif"><img src="a/rocket.webp" width="560" height="822" alt="He draws a golden loop in the night over Hiroshige's bridge and opens into a flower of sparks" loading="lazy"></picture><video class="art" data-src="a/rocket.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video></div><picture class="rim"><source type="image/avif" srcset="a/frame_fire.avif"><img src="a/frame_fire.webp" width="600" height="836" alt="" loading="lazy"></picture></div>
+		<figcaption><p class="do">Be the firework.</p><p class="plate"><b>Utagawa Hiroshige</b> <cite>Fireworks at Ryōgoku Bridge</cite></p></figcaption>
+	</figure>
+
+	<section class="lost" aria-labelledby="lost">
+		<div class="lost-words">
+			<h2 id="lost">Sixty lost things want to go home.</h2>
+			<p>In another painting somebody is waiting for each of them. Bring it, and the picture changes.</p>
+		</div>
+		<div class="piece bird" id="home" data-paint="#d8cdb4 #a9874e #6d7480 #f0c95a">
+			<div class="frame f-bird">
+				<div class="hole">
+					<picture class="art scene"><source type="image/avif" srcset="a/lion_before.avif"><img src="a/lion_before.webp" width="720" height="880" alt="The lion of Rousseau's Sleeping Gypsy, thinking of a fish" loading="lazy"></picture>
+					<picture class="art scene"><source type="image/avif" srcset="a/gust_before.avif"><img src="a/gust_before.webp" width="720" height="880" alt="A ship in a dark storm, thinking of a compass" loading="lazy"></picture>
+					<picture class="art scene on"><source type="image/avif" srcset="a/bird_before.avif"><img src="a/bird_before.webp" width="720" height="880" alt="Fabritius's goldfinch on its chain, thinking of a key" loading="lazy"></picture>
+					<video class="art" muted playsinline aria-hidden="true" tabindex="-1"></video>
+					<p class="wish" aria-hidden="true"><picture><source type="image/avif" srcset="a/thing_key.avif"><img src="a/thing_key.webp" width="200" height="374" alt="" loading="lazy"></picture></p>
+				</div>
+				<picture class="rim"><source type="image/avif" srcset="a/frame_bird.avif"><img src="a/frame_bird.webp" width="760" height="894" alt="" loading="lazy"></picture>
+			</div>
+			<p class="plate" id="whose"><b>Carel Fabritius</b> <cite>The Goldfinch</cite></p>
+		</div>
+		<div class="shelf-side">
+			<p class="said" id="said" aria-live="polite">The goldfinch is thinking of something.</p>
+			<div class="shelf">
+				<button type="button" data-thing="bread" style="--w: 17%"><picture><source type="image/avif" srcset="a/thing_bread.avif"><img src="a/thing_bread.webp" width="200" height="113" alt="A loaf of bread" loading="lazy"></picture></button>
+				<button type="button" data-thing="key" style="--w: 8.5%"><picture><source type="image/avif" srcset="a/thing_key.avif"><img src="a/thing_key.webp" width="200" height="374" alt="A key" loading="lazy"></picture></button>
+				<button type="button" data-thing="lantern" style="--w: 13%"><picture><source type="image/avif" srcset="a/thing_lantern.avif"><img src="a/thing_lantern.webp" width="200" height="238" alt="A paper lantern" loading="lazy"></picture></button>
+				<button type="button" data-thing="compass" style="--w: 12.5%"><picture><source type="image/avif" srcset="a/thing_compass.avif"><img src="a/thing_compass.webp" width="200" height="200" alt="A compass" loading="lazy"></picture></button>
+				<button type="button" data-thing="violin" style="--w: 11%"><picture><source type="image/avif" srcset="a/thing_violin.avif"><img src="a/thing_violin.webp" width="200" height="393" alt="A violin" loading="lazy"></picture></button>
+				<button type="button" data-thing="fish" style="--w: 17%"><picture><source type="image/avif" srcset="a/thing_fish.avif"><img src="a/thing_fish.webp" width="200" height="110" alt="A fish" loading="lazy"></picture></button>
+			</div>
+		</div>
+	</section>
+</div>
+
+<section class="all" aria-labelledby="all">
+	<div class="pin">
+		<picture class="still">
+			<source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="a/wall_far_tall.avif">
+			<source media="(max-aspect-ratio: 1/1)" type="image/webp" srcset="a/wall_far_tall.webp">
+			<source type="image/avif" srcset="a/wall_far.avif">
+			<img src="a/wall_far.webp" width="2560" height="1256" alt="A green wall with two hundred paintings, joined by golden cords" loading="lazy">
+		</picture>
+		<canvas id="whole" aria-hidden="true"></canvas>
+		<div class="moon"><p class="do">Bring back the moon.</p><p class="plate"><b>Vincent van Gogh</b> <cite>The Starry Night</cite></p></div>
+		<h2 id="all"><span>Two hundred paintings.</span> <span>One wall.</span> <span>Go where you like.</span></h2>
+	</div>
+</section>
+</main>
+
+<section class="calm" aria-label="No enemies. No timers. No hurry.">
+	<picture class="art">
+		<source media="(max-aspect-ratio: 1/1)" type="image/avif" srcset="a/balloon_tall.avif">
+		<source media="(max-aspect-ratio: 1/1)" type="image/webp" srcset="a/balloon_tall.webp">
+		<source type="image/avif" srcset="a/balloon_wide.avif">
+		<img src="a/balloon_wide.webp" width="1280" height="720" alt="He glides past a striped balloon in a blue sky, his scarf spread out like a sail" loading="lazy">
+	</picture>
+	<video class="art" data-src="a/balloon_wide.mp4" data-tall="a/balloon_tall.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+	<div class="calm-words"><p>No enemies.</p><p>No timers.</p><p>No hurry.</p></div>
+	<p class="plate"><b>Pál Szinyei Merse</b> <cite>The Balloon</cite></p>
 </section>
 
 <section class="film" aria-label="Trailer">
-	<div class="piece wide lit still">
-		<div class="frame"><video class="art" id="film" src="a/trailer.mp4" poster="a/poster.webp" width="1280" height="720" playsinline preload="none"></video><button id="play" type="button"><span>Watch the trailer</span></button></div>
+	<div class="frame f-film">
+		<div class="hole"><picture class="art"><source type="image/avif" srcset="a/poster.avif"><img src="a/poster.webp" width="1280" height="720" alt="The great wave leans over Mount Fuji with him on its back" loading="lazy"></picture><video class="art" id="film" data-src="a/trailer.mp4" data-tall="a/trailer_small.mp4" playsinline preload="none"></video><button id="play" type="button"><span>Watch the trailer</span></button></div>
+		<picture class="rim"><source type="image/avif" srcset="a/frame_film.avif"><img src="a/frame_film.webp" width="1200" height="760" alt="" loading="lazy"></picture>
 	</div>
 </section>
 
 <section class="bye">
-	<img src="a/stand.webp" width="620" height="497" alt="He waves with both hands" loading="lazy">
 	<h2>See you inside.</h2>
 	<p class="soon">Coming to iPhone, Android and Steam</p>
+	<picture class="him"><source type="image/avif" srcset="a/stand.avif"><img src="a/stand.webp" width="620" height="497" alt="He waves with both hands" loading="lazy"></picture>
 </section>
 
-<footer>
-<a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="artists.html">The artists</a>
-</footer>
+<footer><nav aria-label="Pages"><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="artists.html">The artists</a></nav></footer>
 <script src="site.js" defer></script>
 </body>
 </html>
